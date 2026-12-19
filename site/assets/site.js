@@ -533,6 +533,16 @@
   function applyLang(l) {
     lang = T[l] ? l : 'en-CH';
     document.documentElement.lang = lang;
+    var products = document.querySelector('.products');
+    if (products) {
+      var labels = JSON.parse(products.dataset.labels);
+      var copy = labels[lang === 'rm' ? 'rm-CH' : lang] || labels['en-CH'];
+      products.querySelector('h2').textContent = copy.title;
+      products.querySelector('small').textContent = copy.current;
+      products.querySelectorAll('a').forEach(function (link) {
+        link.setAttribute('aria-label', link.dataset.name + ' · ' + copy.opens);
+      });
+    }
     document.querySelectorAll('[data-i18n]').forEach(function (n) { n.textContent = t(n.getAttribute('data-i18n')); });
     document.getElementById('lang').value = lang;
     try { localStorage.setItem('fl-lang', lang); } catch (e) { /* storage unavailable */ }

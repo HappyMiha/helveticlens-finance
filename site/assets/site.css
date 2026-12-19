@@ -176,3 +176,11 @@ table.acc td.zero { color: var(--success); font-weight: 600; }
 
 .treemap { aspect-ratio: auto; }
 .dl-version { margin-top: 14px; }
+.products { padding-block: 24px; border-top: 1px solid var(--line); }
+.products h2 { font-size: 1rem; margin: 0; }
+.products ul { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; margin: 8px 0 0; padding: 0; }
+.products a, .products [aria-current] { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.products a { text-underline-offset: 4px; }
+.products [aria-current] { font-weight: 600; }
+.products small { font-weight: 400; color: var(--text-secondary); }
+@media print { .products { display: none; } }
